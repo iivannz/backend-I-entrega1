@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API - Productos y Carritos</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="wrapper">
+        <h1>API REST - Productos y Carritos</h1>
+        <p class="info">Servidor en http://localhost:8080</p>
+        
+        <div class="cards-container">
+            <div class="card">
+                <h3>Productos</h3>
+                <div class="route">
+                    <span class="badge get">GET</span>
+                    <span class="url">/api/products</span>
+                    <button class="btn" onclick="testEndpoint('GET', '/api/products')">Probar</button>
+                </div>
+                <div class="route">
+                    <span class="badge get">GET</span>
+                    <span class="url">/api/products/:pid</span>
+                </div>
+                <div class="route">
+                    <span class="badge post">POST</span>
+                    <span class="url">/api/products</span>
+                    <button class="btn" onclick="crearProducto()">Probar</button>
+                </div>
+                <div class="route">
+                    <span class="badge put">PUT</span>
+                    <span class="url">/api/products/:pid</span>
+                </div>
+                <div class="route">
+                    <span class="badge delete">DELETE</span>
+                    <span class="url">/api/products/:pid</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Carritos</h3>
+                <div class="route">
+                    <span class="badge post">POST</span>
+                    <span class="url">/api/carts</span>
+                    <button class="btn" onclick="testEndpoint('POST', '/api/carts')">Crear</button>
+                </div>
+                <div class="route">
+                    <span class="badge get">GET</span>
+                    <span class="url">/api/carts/:cid</span>
+                </div>
+                <div class="route">
+                    <span class="badge post">POST</span>
+                    <span class="url">/api/carts/:cid/product/:pid</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="resultado" id="resultado">
+            <div class="titulo-resultado">Respuesta:</div>
+            <div id="contenido">Click en algún botón para probar...</div>
+        </div>
+    </div>
+
+    <script>
+        async function testEndpoint(method, endpoint) {
+            const contenido = document.getElementById('contenido');
+            contenido.textContent = 'Cargando...';
+            
+            try {
+                const opts = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                };
+                
+                const res = await fetch(`http://localhost:8080${endpoint}`, opts);
+                const datos = await res.json();
+                
+                contenido.textContent = JSON.stringify(datos, null, 2);
+            } catch (err) {
+                contenido.textContent = `Error: ${err.message}`;
+            }
+        }
+        
+        async function crearProducto() {
+            const contenido = document.getElementById('contenido');
+            contenido.textContent = 'Cargando...';
+            
+            // productos de ejemplo
+            const productosEjemplo = [
+                {
+                    title: "Pizza Margherita",
+                    description: "Pizza italiana clásica con tomate, mozzarella fresca y albahaca",
+                    code: "PIZZ" + Date.now(),
+                    price: 25000,
+                    status: true,
+                    stock: 30,
+                    category: "Pizzas",
+                    thumbnails: ["/images/pizza-margherita.jpg"]
+                },
+                {
+                    title: "Coca Cola 500ml",
+                    description: "Bebida gaseosa refrescante",
+                    code: "BEB" + Date.now(),
+                    price: 8000,
+                    status: true,
+                    stock: 100,
+                    category: "Bebidas",
+                    thumbnails: ["/images/coca-cola.jpg"]
+                },
+                {
+                    title: "Ensalada César",
+                    description: "Ensalada fresca con lechuga romana, pollo, crutones y aderezo césar",
+                    code: "ENS" + Date.now(),
+                    price: 18000,
+                    status: true,
+                    stock: 25,
+                    category: "Ensaladas",
+                    thumbnails: ["/images/ensalada-cesar.jpg"]
+                }
+            ];
+            
+            const random = Math.floor(Math.random() * productosEjemplo.length);
+            const producto = productosEjemplo[random];
+            
+            try {
+                const res = await fetch('http://localhost:8080/api/products', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(producto)
+                });
+                
+                const datos = await res.json();
+                contenido.textContent = JSON.stringify(datos, null, 2);
+            } catch (err) {
+                contenido.textContent = `Error: ${err.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,23 @@
+{
+  "name": "backend-i-entrega1",
+  "version": "1.0.0",
+  "description": "API REST para gestión de productos y carritos de compra",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "express",
+    "api",
+    "rest",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
+

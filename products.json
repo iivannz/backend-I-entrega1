@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "title": "Hamburguesa Clásica",
+    "description": "Hamburguesa con carne, lechuga, tomate y queso",
+    "code": "HAMB1767015971921",
+    "price": 1500,
+    "status": true,
+    "stock": 50,
+    "category": "Hamburguesas",
+    "thumbnails": [
+      "/images/hamburguesa.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Hamburguesa Clásica",
+    "description": "Hamburguesa con carne, lechuga, tomate y queso",
+    "code": "HAMB1767015977881",
+    "price": 1500,
+    "status": true,
+    "stock": 50,
+    "category": "Hamburguesas",
+    "thumbnails": [
+      "/images/hamburguesa.jpg"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Ensalada César",
+    "description": "Ensalada fresca con lechuga romana, pollo, crutones y aderezo césar",
+    "code": "ENS1767016599351",
+    "price": 18000,
+    "status": true,
+    "stock": 25,
+    "category": "Ensaladas",
+    "thumbnails": [
+      "/images/ensalada-cesar.jpg"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Ensalada César",
+    "description": "Ensalada fresca con lechuga romana, pollo, crutones y aderezo césar",
+    "code": "ENS1767017012772",
+    "price": 18000,
+    "status": true,
+    "stock": 25,
+    "category": "Ensaladas",
+    "thumbnails": [
+      "/images/ensalada-cesar.jpg"
+    ]
+  }
+]
