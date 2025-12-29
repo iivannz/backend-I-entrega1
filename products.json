@@ -3,8 +3,8 @@
     "id": 1,
     "title": "Hamburguesa Clásica",
     "description": "Hamburguesa con carne, lechuga, tomate y queso",
-    "code": "HAMB1767015971921",
-    "price": 1500,
+    "code": "HAMB001",
+    "price": 15000,
     "status": true,
     "stock": 50,
     "category": "Hamburguesas",
@@ -14,41 +14,54 @@
   },
   {
     "id": 2,
-    "title": "Hamburguesa Clásica",
-    "description": "Hamburguesa con carne, lechuga, tomate y queso",
-    "code": "HAMB1767015977881",
-    "price": 1500,
+    "title": "Pizza Margherita",
+    "description": "Pizza italiana clásica con tomate, mozzarella fresca y albahaca",
+    "code": "PIZZ001",
+    "price": 25000,
     "status": true,
-    "stock": 50,
-    "category": "Hamburguesas",
+    "stock": 30,
+    "category": "Pizzas",
     "thumbnails": [
-      "/images/hamburguesa.jpg"
+      "/images/pizza-margherita.jpg"
     ]
   },
   {
     "id": 3,
-    "title": "Ensalada César",
-    "description": "Ensalada fresca con lechuga romana, pollo, crutones y aderezo césar",
-    "code": "ENS1767016599351",
-    "price": 18000,
+    "title": "Coca Cola 500ml",
+    "description": "Bebida gaseosa refrescante",
+    "code": "BEB001",
+    "price": 8000,
     "status": true,
-    "stock": 25,
-    "category": "Ensaladas",
+    "stock": 100,
+    "category": "Bebidas",
     "thumbnails": [
-      "/images/ensalada-cesar.jpg"
+      "/images/coca-cola.jpg"
     ]
   },
   {
     "id": 4,
     "title": "Ensalada César",
     "description": "Ensalada fresca con lechuga romana, pollo, crutones y aderezo césar",
-    "code": "ENS1767017012772",
+    "code": "ENS001",
     "price": 18000,
     "status": true,
     "stock": 25,
     "category": "Ensaladas",
     "thumbnails": [
       "/images/ensalada-cesar.jpg"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Milanesa Napolitana",
+    "description": "Milanesa de carne con jamón, queso y salsa de tomate",
+    "code": "MIL001",
+    "price": 22000,
+    "status": true,
+    "stock": 40,
+    "category": "Platos Principales",
+    "thumbnails": [
+      "/images/milanesa-napolitana.jpg"
     ]
   }
 ]
